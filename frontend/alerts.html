@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alerts — MediStock</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="/css/style.css" rel="stylesheet" />
+</head>
+<body data-page="alerts">
+  <div class="ms-app-shell">
+    <aside id="appSidebar" class="ms-sidebar"></aside>
+    <div class="ms-main-wrapper">
+      <header id="appTopbar" class="ms-topbar"></header>
+      <main class="ms-main-content">
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3"><div class="ms-kpi-card"><div class="ms-kpi-label">Active Alerts</div><div class="ms-kpi-value text-primary" id="alertActiveCount">0</div></div></div>
+          <div class="col-6 col-lg-3"><div class="ms-kpi-card"><div class="ms-kpi-label">Critical Alerts</div><div class="ms-kpi-value text-danger" id="alertCriticalCount">0</div></div></div>
+          <div class="col-6 col-lg-3"><div class="ms-kpi-card"><div class="ms-kpi-label">Low / Out-of-Stock</div><div class="ms-kpi-value text-warning" id="alertStockCount">0</div></div></div>
+          <div class="col-6 col-lg-3"><div class="ms-kpi-card"><div class="ms-kpi-label">Expiry Warnings</div><div class="ms-kpi-value text-danger" id="alertExpiryCount">0</div></div></div>
+        </div>
+
+        <div class="ms-card">
+          <div class="ms-card-header">
+            <div class="d-flex flex-wrap gap-2">
+              <select class="form-select form-select-sm" id="alertStatusFilter" style="width:170px;">
+                <option value="ACTIVE_ALL">Active &amp; Acknowledged</option>
+                <option value="ACTIVE">Active Only</option>
+                <option value="ACKNOWLEDGED">Acknowledged</option>
+                <option value="RESOLVED">Resolved History</option>
+                <option value="ALL">All Alerts</option>
+              </select>
+              <select class="form-select form-select-sm" id="alertTypeFilter" style="width:180px;">
+                <option value="ALL">All Alert Types</option>
+                <option value="OUT_OF_STOCK">Out of Stock</option>
+                <option value="LOW_STOCK">Low Stock</option>
+                <option value="EXPIRED">Expired</option>
+                <option value="EXPIRING_SOON">Expiring Soon</option>
+              </select>
+            </div>
+            <button class="btn btn-sm btn-primary" id="scanAlertsBtn">
+              <i class="bi bi-arrow-repeat me-1"></i>Scan Stock &amp; Expiry Now
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="table ms-table mb-0">
+              <thead><tr><th>Severity &amp; Type</th><th>Alert Message</th><th>Medicine / Batch</th><th>Status</th><th>Created</th><th class="text-end">Actions</th></tr></thead>
+              <tbody id="alertsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/script.js"></script>
+  <script src="/js/operations.js"></script>
+</body>
+</html>

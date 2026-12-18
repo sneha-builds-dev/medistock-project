@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — MediStock</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="/css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="ms-auth-wrapper">
+    <div class="ms-auth-card row g-0">
+      <div class="col-lg-5 ms-auth-brand-panel">
+        <div>
+          <a href="/" class="text-white text-decoration-none d-inline-flex align-items-center gap-2 mb-4">
+            <span class="ms-brand-icon"><i class="bi bi-heart-pulse-fill"></i></span>
+            <span class="fs-4 fw-bold">MediStock</span>
+          </a>
+          <h3 class="fw-bold mb-3">Medical Inventory &amp; Automated Stock Monitor</h3>
+          <p class="opacity-75 small">
+            Monitor batch-wise expiry dates, prevent stockouts, track purchases &amp; sales, and sync reports to AWS S3.
+          </p>
+        </div>
+
+        <div class="bg-white bg-opacity-10 rounded-3 p-3 small">
+          <div class="fw-bold mb-2"><i class="bi bi-key-fill me-1"></i>Demo Accounts (Click to Fill)</div>
+          <div class="d-grid gap-1">
+            <button type="button" class="btn btn-sm btn-light text-start text-primary fw-semibold demo-fill"
+                    data-user="admin" data-pass="Admin@123">
+              Admin: <code>admin</code> / <code>Admin@123</code>
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-light text-start demo-fill"
+                    data-user="pharmacist" data-pass="Pharma@123">
+              Pharmacist: <code>pharmacist</code> / <code>Pharma@123</code>
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-light text-start demo-fill"
+                    data-user="staff" data-pass="Staff@123">
+              Staff: <code>staff</code> / <code>Staff@123</code>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7 p-4 p-md-5 bg-white">
+        <ul class="nav nav-pills mb-4" id="authTabs">
+          <li class="nav-item">
+            <button class="nav-link active fw-semibold" data-bs-toggle="pill" data-bs-target="#loginPane" type="button">Sign In</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link fw-semibold" data-bs-toggle="pill" data-bs-target="#registerPane" type="button">Register Staff</button>
+          </li>
+        </ul>
+
+        <div id="authErrorBox" class="alert alert-danger d-none py-2 small"></div>
+        <div id="authSuccessBox" class="alert alert-success d-none py-2 small"></div>
+
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="loginPane">
+            <h4 class="fw-bold mb-1">Welcome back</h4>
+            <p class="text-muted small mb-4">Sign in to access your MediStock workspace.</p>
+            <form id="loginForm">
+              <div class="mb-3">
+                <label class="form-label fw-semibold small">Username or Email</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                  <input type="text" class="form-control" id="loginUsername" placeholder="Enter username or email" required />
+                </div>
+              </div>
+              <div class="mb-4">
+                <label class="form-label fw-semibold small">Password</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                  <input type="password" class="form-control" id="loginPassword" placeholder="Enter password" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold" id="loginSubmitBtn">
+                <i class="bi bi-box-arrow-in-right me-1"></i>Sign In to Dashboard
+              </button>
+            </form>
+          </div>
+
+          <div class="tab-pane fade" id="registerPane">
+            <h4 class="fw-bold mb-1">Create Staff Account</h4>
+            <p class="text-muted small mb-3">New registrations default to the <code>staff</code> role.</p>
+            <form id="registerForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold small">Full Name *</label>
+                  <input type="text" class="form-control" id="regFullName" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold small">Username *</label>
+                  <input type="text" class="form-control" id="regUsername" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold small">Email *</label>
+                  <input type="email" class="form-control" id="regEmail" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold small">Password (min 6 chars) *</label>
+                  <input type="password" class="form-control" id="regPassword" minlength="6" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mt-4">Create Account</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const me = await MediStock.apiFetch("/api/auth/me", { skipAuthRedirect: true });
+        if (me.authenticated) {
+          window.location.href = "/dashboard.html";
+          return;
+        }
+      } catch {}
+
+      const errBox = document.getElementById("authErrorBox");
+      const okBox = document.getElementById("authSuccessBox");
+
+      document.querySelectorAll(".demo-fill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("loginUsername").value = btn.dataset.user;
+          document.getElementById("loginPassword").value = btn.dataset.pass;
+        });
+      });
+
+      document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errBox.classList.add("d-none");
+        okBox.classList.add("d-none");
+        try {
+          await MediStock.apiFetch("/api/auth/login", {
+            method: "POST",
+            skipAuthRedirect: true,
+            body: {
+              username: document.getElementById("loginUsername").value,
+              password: document.getElementById("loginPassword").value,
+            },
+          });
+          window.location.href = "/dashboard.html";
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.classList.remove("d-none");
+        }
+      });
+
+      document.getElementById("registerForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errBox.classList.add("d-none");
+        okBox.classList.add("d-none");
+        try {
+          const res = await MediStock.apiFetch("/api/auth/register", {
+            method: "POST",
+            skipAuthRedirect: true,
+            body: {
+              full_name: document.getElementById("regFullName").value,
+              username: document.getElementById("regUsername").value,
+              email: document.getElementById("regEmail").value,
+              password: document.getElementById("regPassword").value,
+            },
+          });
+          okBox.textContent = res.message;
+          okBox.classList.remove("d-none");
+          document.getElementById("registerForm").reset();
+          bootstrap.Tab.getOrCreateInstance(document.querySelector('[data-bs-target="#loginPane"]')).show();
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.classList.remove("d-none");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediStock — Cloud Medical Inventory & Automated Stock Monitoring</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="/css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/">
+        <i class="bi bi-heart-pulse-fill fs-4"></i> MediStock
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#landingNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="landingNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+          <li class="nav-item"><a class="nav-link text-white" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#architecture">AWS Architecture</a></li>
+          <li class="nav-item"><a class="btn btn-light text-primary fw-semibold px-3" href="/login.html" id="navActionBtn">Sign In</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="ms-hero-bg py-5">
+    <div class="container py-5 position-relative" style="z-index:2;">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge bg-white text-primary fw-semibold px-3 py-2 rounded-pill mb-3">
+            <i class="bi bi-cloud-check-fill me-1"></i> BTech Cloud &amp; Full-Stack Project
+          </span>
+          <h1 class="display-5 fw-bold mb-3">
+            Cloud-Based Medical Inventory Management &amp; Automated Stock Monitoring
+          </h1>
+          <p class="lead opacity-90 mb-4">
+            Built with Python Flask, Batch-Wise Relational Inventory (SQLite / AWS RDS MySQL),
+            Automated Low-Stock &amp; Expiry Monitoring, FEFO Dispensing, and AWS S3/SNS Cloud Integration.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="/login.html" class="btn btn-light btn-lg text-primary fw-bold px-4 shadow" id="heroPrimaryBtn">
+              <i class="bi bi-box-arrow-in-right me-2"></i>Launch MediStock Portal
+            </a>
+            <a href="/dashboard.html" class="btn btn-outline-light btn-lg px-4">
+              <i class="bi bi-speedometer2 me-2"></i>Open Dashboard
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-lg rounded-4 text-dark">
+            <div class="card-body p-4">
+              <h5 class="fw-bold text-primary mb-3"><i class="bi bi-activity me-2"></i>Live System Readiness</h5>
+              <ul class="list-group list-group-flush small">
+                <li class="list-group-item d-flex justify-content-between px-0">
+                  <span>Backend Engine</span><span class="badge bg-success-subtle text-success">Flask Single-File (file.py)</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0">
+                  <span>Database Layer</span><span class="badge bg-primary-subtle text-primary" id="healthDb">Checking...</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0">
+                  <span>Stock Tracking</span><span class="badge bg-info-subtle text-info-emphasis">Batch-Wise + FEFO</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0">
+                  <span>Automated Alerts</span><span class="badge bg-warning-subtle text-warning-emphasis">Low Stock &amp; Expiry</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between px-0 border-0">
+                  <span>Cloud Services</span><span class="badge bg-dark-subtle text-dark">AWS RDS • S3 • SNS</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">Core Engineering Modules</h2>
+        <p class="text-muted">Designed for hospitals, pharmacies, and medical supply chains.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="ms-kpi-card">
+            <div class="ms-kpi-icon bg-primary-subtle text-primary mb-3"><i class="bi bi-boxes"></i></div>
+            <h5 class="fw-bold">Batch-Wise &amp; FEFO Inventory</h5>
+            <p class="text-muted small mb-0">Tracks manufacturing dates, expiry dates, rack locations, and deducts nearest-expiry stock first during sales.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="ms-kpi-card">
+            <div class="ms-kpi-icon bg-warning-subtle text-warning mb-3"><i class="bi bi-bell-fill"></i></div>
+            <h5 class="fw-bold">Automated Stock &amp; Expiry Monitor</h5>
+            <p class="text-muted small mb-0">Prevents duplicate alerts, auto-generates low-stock and expiry warnings, and auto-resolves alerts upon restocking.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="ms-kpi-card">
+            <div class="ms-kpi-icon bg-success-subtle text-success mb-3"><i class="bi bi-cloud-arrow-up-fill"></i></div>
+            <h5 class="fw-bold">AWS Cloud Integration</h5>
+            <p class="text-muted small mb-0">Supports AWS RDS MySQL, automated AWS S3 report backups, and AWS SNS critical alert notifications.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture" class="py-5 bg-white border-top">
+    <div class="container text-center">
+      <h4 class="fw-bold mb-3">10-Table Relational Schema &amp; Security Architecture</h4>
+      <p class="text-muted mb-0">
+        Users • Suppliers • Medicines • Inventory (Batches) • Purchases • Purchase Items • Sales • Sale Items • Stock Transactions • Alerts
+        <br />Protected with PBKDF2/scrypt password hashing, HTTPOnly sessions, CSRF tokens, and parameterized SQL queries.
+      </p>
+    </div>
+  </section>
+
+  <footer class="py-4 text-center text-muted small border-top">
+    MediStock &copy; 2026 — Cloud-Based Medical Inventory Management System
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    fetch("/api/health").then(r => r.json()).then(d => {
+      document.getElementById("healthDb").textContent = d.db_engine === "mysql" ? "AWS RDS MySQL" : "SQLite Local";
+    }).catch(() => {});
+    fetch("/api/auth/me").then(r => r.json()).then(d => {
+      if (d.authenticated) {
+        document.getElementById("navActionBtn").textContent = "Dashboard";
+        document.getElementById("navActionBtn").href = "/dashboard.html";
+      }
+    }).catch(() => {});
+  </script>
+</body>
+</html>
